@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-21",
+  "scope": "local byte verification",
+  "magic": "BNS1",
+  "payload_bytes": 19589,
+  "payload_sha256": "6e8ab03262d56a6a7d8465da8c6725956de56126de6c3c9aab8be7aaac91f2f9",
+  "exact_recovery": true,
+  "sha256": {
+    "Converter-BNS1.bns1": "cc0ddd2c8d82ee853ea3740414b0707af3b0af820c37fb150187eb3290222d3c",
+    "README.md": "bf78ea688973be8798e19a3fcf2fdcc82a253d52ede27a4ddb2043aca05ec15f"
+  },
+  "github_publication": "not performed"
+}
