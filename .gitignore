@@ -1,0 +1,38 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / JavaScript / Cloudflare Worker
+node_modules/
+.wrangler/
+.dev.vars
+dist/
+build/
+
+# Test & execution logs / exit codes (phase* artifacts)
+*.log
+*.exit
+
+# Archives, patches, and large media
+*.zip
+*.patch
+*.gif
+*.bin
+*.bns
+*.bns1
+*.recovered.html
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
