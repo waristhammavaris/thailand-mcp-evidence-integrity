@@ -1,0 +1,41 @@
+test_category (test_audit.AuditTests.test_category) ... ok
+test_count (test_audit.AuditTests.test_count) ... ok
+test_diff (test_audit.AuditTests.test_diff) ... ok
+test_duplicate_keys (test_audit.AuditTests.test_duplicate_keys) ... ok
+test_extension (test_audit.AuditTests.test_extension) ... ok
+test_file (test_audit.AuditTests.test_file) ... ok
+test_hash (test_audit.AuditTests.test_hash) ... ok
+test_inert (test_audit.AuditTests.test_inert) ... ok
+test_key_mismatch (test_audit.AuditTests.test_key_mismatch) ... ok
+test_malformed (test_audit.AuditTests.test_malformed) ... ok
+test_provenance (test_audit.AuditTests.test_provenance) ... ok
+test_sources (test_audit.AuditTests.test_sources) ... ok
+test_statistics (test_audit.AuditTests.test_statistics) ... ok
+test_summary (test_audit.AuditTests.test_summary) ... ok
+test_time (test_audit.AuditTests.test_time) ... ok
+test_unsealed (test_audit.AuditTests.test_unsealed) ... ok
+test_ast_does_not_execute (test_engine.EngineTests.test_ast_does_not_execute) ... ok
+test_cli_profile_search_compare_delta (test_engine.EngineTests.test_cli_profile_search_compare_delta) ... ok
+test_cli_rejects_invalid_catalog (test_engine.EngineTests.test_cli_rejects_invalid_catalog) ... ok
+test_ast (test_upgrade.UpgradeTests.test_ast) ... ok
+test_conflicts (test_upgrade.UpgradeTests.test_conflicts) ... ok
+test_discovery (test_upgrade.UpgradeTests.test_discovery) ... ok
+test_index_delta (test_upgrade.UpgradeTests.test_index_delta) ... ok
+test_language (test_upgrade.UpgradeTests.test_language) ... ok
+test_lexical_groups (test_upgrade.UpgradeTests.test_lexical_groups) ... ok
+test_profile (test_upgrade.UpgradeTests.test_profile) ... ok
+test_profile_provenance (test_upgrade.UpgradeTests.test_profile_provenance) ... ok
+test_retrieval (test_upgrade.UpgradeTests.test_retrieval) ... ok
+test_search (test_upgrade.UpgradeTests.test_search) ... ok
+test_version (test_upgrade.UpgradeTests.test_version) ... ok
+test_boolean_statistics (test_upgrade.ValidationTests.test_boolean_statistics) ... ok
+test_invalid_generated_at (test_upgrade.ValidationTests.test_invalid_generated_at) ... ok
+test_missing_generated_at (test_upgrade.ValidationTests.test_missing_generated_at) ... ok
+test_nested_statistics_type (test_upgrade.ValidationTests.test_nested_statistics_type) ... ok
+test_sealed_requires_time (test_upgrade.ValidationTests.test_sealed_requires_time) ... ok
+test_valid_seal_metadata (test_upgrade.ValidationTests.test_valid_seal_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 4.625s
+
+OK
