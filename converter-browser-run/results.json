@@ -1,0 +1,105 @@
+{
+  "url_localhost_only": true,
+  "tabs": {
+    "raw": {
+      "title": "A print order for door signs · BNS1",
+      "h1": "f55d54c5a9e0ca7451774db02163adc410a7f5b4c1b8ecd63ae00cd2b00f27ae",
+      "selected": "Printer’s list",
+      "verdict": "All 40 bytes recovered",
+      "explain": "The labels and quantities agree. The original files have different SHA-256 hashes because the order differs.",
+      "check": "The browser recalculated the SHA-256 hash. It matches the header.",
+      "h2": "f55d54c5a9e0ca7451774db02163adc410a7f5b4c1b8ecd63ae00cd2b00f27ae",
+      "h3": "54eafea6e93abd236422b87fa123a8c6fb5abf9a6782d1f2d0d4e3bf35b71075",
+      "tests_footer": "Local run · 2 of 2 originals recovered · 31 of 31 tests passed",
+      "scope": "Synthetic example. The results come from Converter, with a separate browser check when available. BNS1 leaves labels readable and cannot establish authorship.",
+      "ref_fields": [
+        "007",
+        "Exit",
+        "Выход",
+        "出口",
+        "007"
+      ],
+      "show_fields": [
+        "出口#1",
+        "007#2",
+        "007#3",
+        "Выход#4",
+        "Exit#5"
+      ],
+      "bits": "00110111",
+      "result_error_class": "notice",
+      "lang_value": "en"
+    },
+    "aligned": {
+      "title": "A print order for door signs · BNS1",
+      "h1": "d7a6f20adcca5c82b5412b6d75963479e9fcd4b478e771e3e85a41c3200293eb",
+      "selected": "Reordered copy",
+      "verdict": "The copy matches the layout",
+      "explain": "The copy uses positions 2, 5, 4, 1 and 3. Both 007 signs kept their leading zeroes. The originals are unchanged.",
+      "check": "The browser recalculated the SHA-256 hash. It matches the header.",
+      "h2": "d7a6f20adcca5c82b5412b6d75963479e9fcd4b478e771e3e85a41c3200293eb",
+      "h3": "16d7b0dc78e4f1b0a7d073e93672fb33b830b0b22527c20df164024a29ac7f12",
+      "tests_footer": "Local run · 2 of 2 originals recovered · 31 of 31 tests passed",
+      "scope": "Synthetic example. The results come from Converter, with a separate browser check when available. BNS1 leaves labels readable and cannot establish authorship.",
+      "ref_fields": [
+        "007",
+        "Exit",
+        "Выход",
+        "出口",
+        "007"
+      ],
+      "show_fields": [
+        "007#2",
+        "Exit#5",
+        "Выход#4",
+        "出口#1",
+        "007#3"
+      ],
+      "bits": "00110111",
+      "result_error_class": "notice",
+      "lang_value": "en"
+    },
+    "bad": {
+      "title": "A print order for door signs · BNS1",
+      "h1": "f55d54c5a9e0ca7451774db02163adc410a7f5b4c1b8ecd63ae00cd2b00f27ae",
+      "selected": "Damaged copy",
+      "verdict": "Damage detected",
+      "explain": "The first 007 became 006. The length stayed the same, but the SHA-256 hash changed. Converter rejected the damaged copy and wrote no recovered text.",
+      "check": "The browser recalculated the SHA-256 hash. It differs from the header.",
+      "h2": "9e686d82316a0dbb93d35e4892d30f97702a5d17ffa13499dd215899bd5a2468",
+      "h3": "1d48b0f2cdf37a73e717efafc79d769f3246702786c1809d04136e8afce8d398",
+      "tests_footer": "Local run · 2 of 2 originals recovered · 31 of 31 tests passed",
+      "scope": "Synthetic example. The results come from Converter, with a separate browser check when available. BNS1 leaves labels readable and cannot establish authorship.",
+      "ref_fields": [
+        "007",
+        "Exit",
+        "Выход",
+        "出口",
+        "007"
+      ],
+      "show_fields": [
+        "出口#1",
+        "006#2",
+        "007#3",
+        "Выход#4",
+        "Exit#5"
+      ],
+      "bits": "00110110",
+      "result_error_class": "notice error",
+      "lang_value": "en"
+    }
+  },
+  "console": [],
+  "pageerrors": [],
+  "requests": [
+    "http://127.0.0.1:37013/restored.html",
+    "http://127.0.0.1:37013/restored.html"
+  ],
+  "failed_requests": [],
+  "default_load_ru": {
+    "lang": "ru",
+    "check": "Браузер заново вычислил SHA-256. Данные совпали с заголовком.",
+    "has_subtle": true,
+    "secure_context": true
+  }
+}
