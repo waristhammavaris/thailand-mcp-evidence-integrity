@@ -1,0 +1,21 @@
+test_category (test_audit.AuditTests.test_category) ... ok
+test_count (test_audit.AuditTests.test_count) ... ok
+test_diff (test_audit.AuditTests.test_diff) ... ok
+test_duplicate_keys (test_audit.AuditTests.test_duplicate_keys) ... ok
+test_extension (test_audit.AuditTests.test_extension) ... ok
+test_file (test_audit.AuditTests.test_file) ... ok
+test_hash (test_audit.AuditTests.test_hash) ... ok
+test_inert (test_audit.AuditTests.test_inert) ... ok
+test_key_mismatch (test_audit.AuditTests.test_key_mismatch) ... ok
+test_malformed (test_audit.AuditTests.test_malformed) ... ok
+test_provenance (test_audit.AuditTests.test_provenance) ... ok
+test_sources (test_audit.AuditTests.test_sources) ... ok
+test_statistics (test_audit.AuditTests.test_statistics) ... ok
+test_summary (test_audit.AuditTests.test_summary) ... ok
+test_time (test_audit.AuditTests.test_time) ... ok
+test_unsealed (test_audit.AuditTests.test_unsealed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.003s
+
+OK
