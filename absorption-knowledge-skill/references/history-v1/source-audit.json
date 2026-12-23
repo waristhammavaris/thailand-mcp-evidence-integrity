@@ -1,0 +1,46 @@
+{
+  "catalog_sha256": "ce112bd504f91aceb5cd90335c8fe6bddcdcd07331d28fbf3896eef3c0d4c09a",
+  "categories": {
+    "code_comment": 86216,
+    "js_async": 53,
+    "js_class": 27,
+    "js_function": 486,
+    "js_import": 15,
+    "markdown_header": 17089,
+    "python_async": 5,
+    "python_class": 6945,
+    "python_decorator": 5,
+    "python_dunder": 307,
+    "python_exception": 231,
+    "python_function": 16580,
+    "python_import": 2015,
+    "python_main_block": 2,
+    "python_none_check": 3,
+    "python_type_hint": 6555
+  },
+  "errors": {},
+  "extensions": {
+    ".js": 1448,
+    ".json": 358,
+    ".md": 29353,
+    ".py": 18179,
+    ".rs": 86753,
+    ".ts": 57,
+    ".yaml": 204,
+    ".yml": 182
+  },
+  "occurrences": 316082,
+  "patterns": 136534,
+  "scope": "catalog internal consistency only",
+  "seal": {
+    "claimed_sealed": false,
+    "cryptographically_verified": false
+  },
+  "source_hash_lengths": {
+    "16": 136534
+  },
+  "source_implementations_verified": false,
+  "source_names": 4182,
+  "status": "PASS",
+  "version": "2.0-OMNI"
+}
