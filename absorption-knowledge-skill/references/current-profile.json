@@ -1,0 +1,185 @@
+{
+  "catalog_audit": {
+    "categories": {
+      "code_comment": 86216,
+      "js_async": 53,
+      "js_class": 27,
+      "js_function": 486,
+      "js_import": 15,
+      "markdown_header": 17089,
+      "python_async": 5,
+      "python_class": 6945,
+      "python_decorator": 5,
+      "python_dunder": 307,
+      "python_exception": 231,
+      "python_function": 16580,
+      "python_import": 2015,
+      "python_main_block": 2,
+      "python_none_check": 3,
+      "python_type_hint": 6555
+    },
+    "errors": {},
+    "extensions": {
+      ".js": 1448,
+      ".json": 358,
+      ".md": 29353,
+      ".py": 18179,
+      ".rs": 86753,
+      ".ts": 57,
+      ".yaml": 204,
+      ".yml": 182
+    },
+    "occurrences": 316082,
+    "patterns": 136534,
+    "scope": "catalog internal consistency only",
+    "seal": {
+      "claimed_sealed": false,
+      "cryptographically_verified": false
+    },
+    "source_hash_lengths": {
+      "16": 136534
+    },
+    "source_implementations_verified": false,
+    "source_names": 4182,
+    "status": "PASS",
+    "version": "2.0-OMNI"
+  },
+  "catalog_sha256": "ce112bd504f91aceb5cd90335c8fe6bddcdcd07331d28fbf3896eef3c0d4c09a",
+  "profile": {
+    "candidate_topics": {
+      "data_processing": 100,
+      "documentation": 21,
+      "serialization": 29,
+      "testing": 812,
+      "validation": 322,
+      "versioning": 46
+    },
+    "category_outside_native_extension": {
+      "js": 97,
+      "python": 22567
+    },
+    "cross_tab": {
+      ".js": {
+        "code_comment": 754,
+        "js_async": 12,
+        "js_class": 19,
+        "js_function": 431,
+        "markdown_header": 10,
+        "python_class": 12,
+        "python_dunder": 2,
+        "python_exception": 3,
+        "python_function": 124,
+        "python_import": 5,
+        "python_type_hint": 76
+      },
+      ".json": {
+        "code_comment": 83,
+        "js_async": 3,
+        "js_import": 1,
+        "python_async": 1,
+        "python_class": 73,
+        "python_decorator": 1,
+        "python_dunder": 10,
+        "python_exception": 3,
+        "python_function": 128,
+        "python_import": 47,
+        "python_type_hint": 8
+      },
+      ".md": {
+        "code_comment": 2724,
+        "js_async": 4,
+        "js_function": 12,
+        "js_import": 2,
+        "markdown_header": 11420,
+        "python_class": 4714,
+        "python_dunder": 80,
+        "python_exception": 26,
+        "python_function": 8739,
+        "python_import": 406,
+        "python_none_check": 1,
+        "python_type_hint": 1225
+      },
+      ".py": {
+        "code_comment": 2647,
+        "js_async": 32,
+        "js_class": 1,
+        "js_function": 9,
+        "js_import": 3,
+        "markdown_header": 5406,
+        "python_async": 4,
+        "python_class": 1777,
+        "python_decorator": 4,
+        "python_dunder": 126,
+        "python_exception": 158,
+        "python_function": 6291,
+        "python_import": 1131,
+        "python_main_block": 2,
+        "python_none_check": 2,
+        "python_type_hint": 586
+      },
+      ".rs": {
+        "code_comment": 79716,
+        "js_async": 2,
+        "js_class": 7,
+        "js_function": 20,
+        "js_import": 1,
+        "markdown_header": 161,
+        "python_class": 369,
+        "python_dunder": 89,
+        "python_exception": 41,
+        "python_function": 1298,
+        "python_import": 423,
+        "python_type_hint": 4626
+      },
+      ".ts": {
+        "code_comment": 32,
+        "js_function": 14,
+        "js_import": 8,
+        "python_import": 3
+      },
+      ".yaml": {
+        "code_comment": 148,
+        "markdown_header": 41,
+        "python_type_hint": 15
+      },
+      ".yml": {
+        "code_comment": 112,
+        "markdown_header": 51,
+        "python_type_hint": 19
+      }
+    },
+    "frequency": {
+      "max_recorded_count": 6200,
+      "repeated": 37023,
+      "singletons": 99511
+    },
+    "language_hints": {
+      "JSON": 358,
+      "JavaScript": 1448,
+      "Markdown": 29353,
+      "Python": 18179,
+      "Rust": 86753,
+      "TypeScript": 57,
+      "YAML": 386
+    },
+    "lexical_groups": {
+      "groups": 672,
+      "method": "whitespace-only candidate grouping; no merge",
+      "records_in_groups": 1634
+    },
+    "metadata_conflicts": {
+      "lexical_groups_with_multiple_categories": 11,
+      "method": "metadata disagreement only"
+    },
+    "record_types": {
+      "declarations": 24096,
+      "documentation_labels": 103305,
+      "other": 9133
+    },
+    "source_hash_groups": {
+      "distinct_hash_labels": 4200,
+      "hash_labels_with_multiple_names": 1799,
+      "names_with_multiple_hash_labels": 1861
+    }
+  }
+}
