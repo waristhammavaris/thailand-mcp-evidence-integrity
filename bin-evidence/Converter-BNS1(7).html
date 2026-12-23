@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru" class="static">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Converter • BNS1</title>
+<style>
+:root{--ink:#122e35;--dim:#465d62;--blue:#185d99;--deep:#00675d;--paper:#f3f5f2;--edge:#d3dedc;--warn:#a43b17;--mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Arial,sans-serif;margin:0}
+main{width:min(898px,93%);margin:0 auto;padding-bottom:24px}
+header,.line,.opts,.marker,.block,.badge{display:flex;align-items:center;gap:8px}
+header,.line{justify-content:space-between}
+header{padding:22px 0 18px;font-size:.92rem}
+.badge{font-weight:750;letter-spacing:-.025em}
+.mark{display:grid;gap:3px;grid-template-columns:repeat(2,9px);margin-right:3px}
+.mark i{height:9px;background:var(--deep);border-radius:2px}
+.mark i:nth-child(2){background:#e5a641}
+small{color:var(--dim);font-size:13px;font-weight:500}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.65rem,4.1vw,2.55rem);line-height:1.13;letter-spacing:-.037em;margin:12px 0}
+h2{font-size:1.05rem;letter-spacing:-.012em}
+.lead{color:var(--dim);max-width:72ch;margin-bottom:22px}
+button,select{font:inherit;color:inherit;font-weight:600;border:1px solid var(--edge);border-radius:9px;padding:8px 12px;background:white;cursor:pointer}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3072db;outline-offset:2px}
+select{font-size:.88rem}
+.panel{padding:clamp(14px,3vw,26px);background:#fff;border:1px solid var(--edge);border-radius:18px;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:22px}
+.opts button{height:100%;font-size:.92rem;line-height:1.25;min-height:46px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button#bad[aria-pressed=true]{background:var(--warn);border-color:var(--warn)}
+button[aria-pressed=false]:hover{border-color:var(--ink)}
+.cap{font-size:.85rem;font-weight:650;color:var(--dim)}
+.fields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:7px 0 16px}
+.field{background:#f3f6f5;border-radius:10px;padding:12px 2px;text-align:center;font-weight:680;font-size:1.13rem;position:relative;display:grid;align-items:center}
+.field span{font-size:.72rem;font-weight:550;color:var(--dim)}
+#show .field{background:#e9f2fa;color:var(--blue)}
+#show .field.same{color:var(--deep);background:#e0f5ec}
+#show .field.diff{color:var(--warn);background:#ffeadf}
+.notice{padding:13px 16px;background:#eff8f3;border-left:4px solid var(--deep);border-radius:3px 9px 9px 3px;font-size:.94rem}
+.notice b{color:var(--deep);display:block;margin-bottom:3px}
+.notice.error{background:#fff2e9;border-color:var(--warn)}
+.notice.error b{color:var(--warn)}
+.strip{display:grid;grid-template-columns:4fr 8fr 32fr 40fr;gap:2px;border-radius:7px;overflow:hidden;height:24px;margin:15px 0 11px}
+.c1{background:#233c50}.c2{background:#d39435}.c3{background:#5f77b5}.c4{background:#188778}
+.legend{display:flex;gap:5px 17px;flex-wrap:wrap;font-size:.84rem;color:var(--dim)}
+.marker i{width:10px;height:10px;border-radius:2px}
+.block{margin-top:18px;border-top:1px solid var(--edge);padding-top:18px;gap:18px}
+.bits{display:flex;gap:3px;flex-shrink:0}
+.bits span{font:600 1rem var(--mono);display:grid;place-items:center;background:#e5edef;height:35px;width:25px;border-radius:4px}
+.bits span:last-child{background:var(--deep);color:white}.bits.changed span:last-child{background:var(--warn)}
+.desc{font-size:.9rem;line-height:1.45}
+details{margin-top:14px;padding-top:13px;border-top:1px solid var(--edge)}
+summary{font-size:.93rem;font-weight:650;cursor:pointer}
+.hash{font: .86rem/1.5 var(--mono);overflow-wrap:anywhere;display:block;margin:4px 0 12px}
+#hashes{margin-top:15px}
+footer{font-size:.84rem;color:var(--dim);padding:4px 3px 16px}
+footer strong{display:block;color:var(--ink);margin-bottom:4px}
+#check{font-size:.79rem;font-weight:550;margin-top:12px;color:var(--dim)}
+@media(max-width:620px){.block{align-items:flex-start;flex-direction:column;gap:8px}.field{font-size:clamp(.78rem,3.5vw,1rem);padding:10px 0}.fields{gap:4px}.field span{font-size:.65rem}.opts button{font-size:.8rem;padding:8px 4px}.opts{gap:4px}.notice{padding:11px;font-size:.9rem}.badge small{display:none}header{padding:15px 0 10px}.lead{font-size:.95rem;margin-bottom:16px}.line{flex-wrap:wrap;gap:0}.legend{font-size:.8rem}.line small{font-size:.78rem}main{width:94%}}
+@media(max-width:360px){.field{font-size:.71rem}.opts button{font-size:.72rem}.badge{font-size:.8rem}select{padding:7px 5px}}
+
+.static .opts,.static select{display:none}html:not(.static) .backup{display:none}.backup{font-size:.94rem;margin:10px 0 16px}
+</style>
+</head><body>
+<main>
+<header><div class="badge"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Converter <small>Content-to-Binary · 1.1.0</small></div><select aria-label="Language / Язык / 语言" id="lang"><option value="ru">Русский</option><option value="en">English</option><option value="zh">简体中文</option></select></header>
+<h1 id="title">Таблички для печати</h1><p class="lead" id="intro">Типография прислала пять надписей в другом порядке. Сравните её список с макетом, затем посмотрите, как замена одной цифры влияет на проверку.</p>
+<p class="backup">Оба исходника восстановлены точно. После перестановки полей 2, 5, 4, 1, 3 копия совпала с макетом. Подмена 007 на 006 изменила один бит, и проверка отклонила повреждённый файл. Для переключения режимов откройте страницу в браузере с JavaScript.</p><section class="panel">
+<div class="opts" role="group" aria-label="BNS1"><button id="raw">Как прислали</button><button id="aligned">По макету</button><button id="bad">Изменить 1 бит</button></div>
+<div class="line"><span class="cap" id="layout">Макет</span><small>UTF-8</small></div>
+<div class="fields" id="ref"><div class="field">007</div><div class="field">Exit</div><div class="field">Выход</div><div class="field">出口</div><div class="field">007</div></div>
+<div class="line"><span class="cap" id="selected">Список типографии</span><small id="source">№ в списке типографии</small></div>
+<div class="fields" id="show"><div class="field">出口<span>#1</span></div><div class="field">007<span>#2</span></div><div class="field">007<span>#3</span></div><div class="field">Выход<span>#4</span></div><div class="field">Exit<span>#5</span></div></div>
+<div class="notice" id="result" aria-live="polite"><b id="verdict">Восстановлено 40 из 40 байт</b><p id="explain">Состав и количество табличек совпали. Порядок отличается, поэтому исходные файлы имеют разные SHA-256.</p></div>
+</section>
+<section class="panel">
+<div class="line"><h2 id="inside">Как устроен BNS1</h2><small id="size">44 байта заголовка + 40 байт данных</small></div>
+<div class="strip" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></div>
+<div class="legend" id="legend"><div class="marker"><i class="c1"></i><span>Метка BNS1 · 4</span></div><div class="marker"><i class="c2"></i><span>Длина · 8</span></div><div class="marker"><i class="c3"></i><span>SHA-256 · 32</span></div><div class="marker"><i class="c4"></i><span>Данные · 40</span></div></div>
+<div class="block"><div class="bits" id="bits"><span>0</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>1</span><span>1</span></div><p class="desc" id="bitnote">Цифра 7 в первом номере 007. Последний бит равен 1. Попробуйте изменить один бит.</p></div>
+<details><summary id="more">Сравнить значения SHA-256</summary><div id="hashes"><small id="embed">Из заголовка</small><code class="hash" id="h1">f55d54c5a9e0ca7451774db02163adc410a7f5b4c1b8ecd63ae00cd2b00f27ae</code><small id="calc">По данным внутри контейнера</small><code class="hash" id="h2">f55d54c5a9e0ca7451774db02163adc410a7f5b4c1b8ecd63ae00cd2b00f27ae</code><small id="full">По всему контейнеру, включая заголовок</small><code class="hash" id="h3">54eafea6e93abd236422b87fa123a8c6fb5abf9a6782d1f2d0d4e3bf35b71075</code></div></details>
+<div id="check" role="status">Значения из локального протокола проверки.</div>
+</section>
+<footer><strong id="tests">Локальная проверка · Восстановлены оба исходника · Пройден 31 тест из 31</strong><p id="scope">Учебные данные. Здесь показаны результаты запуска Converter. Браузер дополнительно сверяет SHA-256, если поддерживает эту функцию. BNS1 не шифрует данные и не подтверждает авторство.</p></footer>
+</main>
+<script>
+const records={"files":[{"data":"Qk5TMQAAAAAAAAAo9V1UxangynRRd02wIWOtxBCn9bTBuOzWOuAM0rAPJ64n5Ye65Y+jJywnMDA3JywnMDA3Jywn0JLRi9GF0L7QtCcsJ0V4aXQn","payload":"f55d54c5a9e0ca7451774db02163adc410a7f5b4c1b8ecd63ae00cd2b00f27ae","frame":"54eafea6e93abd236422b87fa123a8c6fb5abf9a6782d1f2d0d4e3bf35b71075"},{"data":"Qk5TMQAAAAAAAAAo16byCtzKXIK1QSttdZY0een81LR453Hj6FpBwyACk+snMDA3JywnRXhpdCcsJ9CS0YvRhdC+0LQnLCflh7rlj6MnLCcwMDcn","payload":"d7a6f20adcca5c82b5412b6d75963479e9fcd4b478e771e3e85a41c3200293eb","frame":"16d7b0dc78e4f1b0a7d073e93672fb33b830b0b22527c20df164024a29ac7f12"},{"data":"Qk5TMQAAAAAAAAAo9V1UxangynRRd02wIWOtxBCn9bTBuOzWOuAM0rAPJ64n5Ye65Y+jJywnMDA2JywnMDA3Jywn0JLRi9GF0L7QtCcsJ0V4aXQn","payload":"9e686d82316a0dbb93d35e4892d30f97702a5d17ffa13499dd215899bd5a2468","frame":"1d48b0f2cdf37a73e717efafc79d769f3246702786c1809d04136e8afce8d398"}],"map":[2,5,4,1,3],"position":12};
+const translations={
+ ru:{title:"Таблички для печати",intro:"Типография прислала пять надписей в другом порядке. Сравните её список с макетом, затем посмотрите, как замена одной цифры влияет на проверку.",
+ raw:"Как прислали",aligned:"По макету",bad:"Изменить 1 бит",layout:"Макет",names:["Список типографии","Отдельная копия","Повреждённая копия"],source:"№ в списке типографии",verdict:["Восстановлено 40 из 40 байт","Копия совпала с макетом","Повреждение обнаружено"],
+ explain:["Состав и количество табличек совпали. Порядок отличается, поэтому исходные файлы имеют разные SHA-256.","Поля взяты с позиций 2, 5, 4, 1 и 3. В копии оба номера 007 сохранили ведущие нули. Оригиналы остались без изменений.","В первом номере 007 последняя цифра стала 6. Длина прежняя, но SHA-256 изменился. Конвертер отклонил копию и не создал файл с восстановленным текстом."],
+ inside:"Как устроен BNS1",size:"44 байта заголовка + 40 байт данных",legend:["Метка BNS1 · 4","Длина · 8","SHA-256 · 32","Данные · 40"],
+ bitnote:["Цифра 7 в первом номере 007. Последний бит равен 1. Попробуйте изменить один бит.","В первой табличке сохранилась цифра 7. Её байт в UTF-8 остался прежним.","Цифра 6 вместо 7. Последний бит изменился с 1 на 0, заголовок остался прежним."],
+ more:"Сравнить значения SHA-256",embed:"Из заголовка",calc:"По данным внутри контейнера",full:"По всему контейнеру, включая заголовок",tests:"Локальная проверка · Восстановлены оба исходника · Пройден 31 тест из 31",scope:"Учебные данные. Здесь показаны результаты запуска Converter. Браузер дополнительно сверяет SHA-256, если поддерживает эту функцию. BNS1 не шифрует данные и не подтверждает авторство.",checked:"Браузер заново вычислил SHA-256. Данные совпали с заголовком.",mismatch:"Браузер заново вычислил SHA-256. Данные расходятся с заголовком.",fallback:"Показаны значения из локального отчёта. Проверка в браузере недоступна."},
+ en:{title:"A print order for door signs",intro:"The printer sent back five labels in a different order. Compare the list with the layout, then see what changes when one digit is altered.",
+ raw:"As received",aligned:"Match layout",bad:"Flip one bit",layout:"Layout",names:["Printer’s list","Reordered copy","Damaged copy"],source:"Position in the printer’s list",verdict:["All 40 bytes recovered","The copy matches the layout","Damage detected"],
+ explain:["The labels and quantities agree. The original files have different SHA-256 hashes because the order differs.","The copy uses positions 2, 5, 4, 1 and 3. Both 007 signs kept their leading zeroes. The originals are unchanged.","The first 007 became 006. The length stayed the same, but the SHA-256 hash changed. Converter rejected the damaged copy and wrote no recovered text."],
+ inside:"Inside a BNS1 file",size:"44 header bytes + 40 data bytes",legend:["BNS1 marker · 4","Length · 8","SHA-256 · 32","Data · 40"],
+ bitnote:["The digit 7 in the first 007 ends in a 1 bit. Try flipping that bit.","The first sign still ends in 7. Its UTF-8 byte is unchanged.","The digit 7 became 6 when the last bit changed from 1 to 0. The header stayed intact."],
+ more:"Compare SHA-256 hashes",embed:"From the header",calc:"Calculated over the data",full:"Entire file, including the header",tests:"Local run · 2 of 2 originals recovered · 31 of 31 tests passed",scope:"Synthetic example. The results come from Converter, with a separate browser check when available. BNS1 leaves labels readable and cannot establish authorship.",checked:"The browser recalculated the SHA-256 hash. It matches the header.",mismatch:"The browser recalculated the SHA-256 hash. It differs from the header.",fallback:"Showing the local receipt. The browser check is unavailable."},
+ zh:{title:"核对门牌印刷清单",intro:"印刷厂发回了五块标牌的文字，顺序与设计稿不同。先核对两份清单，再看看改动一个数字后会发生什么。",
+ raw:"印刷厂原件",aligned:"按设计稿排序",bad:"翻转一位",layout:"设计稿",names:["印刷厂清单","重新排序的副本","受损副本"],source:"印刷厂清单中的原始位置",verdict:["40 个字节全部还原","副本与设计稿完全一致","检测到数据损坏"],
+ explain:["标牌的文字和数量一致。由于顺序不同，两份原件的 SHA-256 值不同。","按第 2、5、4、1、3 项生成副本。两个 007 的前导零均保留，原件未改动。","第一个 007 变为 006。数据长度没有变化，但 SHA-256 已改变。转换器拒绝了受损副本，没有写出还原文件。"],
+ inside:"BNS1 文件结构",size:"44 字节文件头 + 40 字节数据",legend:["BNS1 标识 · 4","长度 · 8","SHA-256 · 32","数据 · 40"],
+ bitnote:["第一个 007 中的数字 7，最低位为 1。试试翻转这一位。","第一块标牌仍以 7 结尾，数字 7 的 UTF-8 字节保持不变。","最低位从 1 变为 0，数字 7 变为 6。文件头没有改变。"],
+ more:"比较 SHA-256 值",embed:"文件头中的值",calc:"根据数据计算的值",full:"整个文件的值（含文件头）",tests:"本地验证 · 两份原件均已还原 · 31 项测试全部通过",scope:"本例使用模拟数据，展示转换器的运行结果。浏览器支持时会另行验证。BNS1 中的内容可直接读取，无法据此确认作者身份。",checked:"浏览器重新计算了 SHA-256，结果与文件头一致。",mismatch:"浏览器重新计算了 SHA-256，结果与文件头不一致。",fallback:"当前显示本地验证记录。此浏览器无法再做一次验证。"}
+};
+const $=id=>document.getElementById(id),txt=(id,value)=>$(id).textContent=value;
+const fields=b=>new TextDecoder("utf-8",{fatal:true}).decode(b.slice(44)).slice(1,-1).split("','");
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,"0")).join("");
+const frames=records.files.map(row=>Uint8Array.from(atob(row.data),c=>c.charCodeAt(0)));
+const reference=fields(frames[1]),tabs=['raw','aligned','bad'];
+let selected=0,epoch=0;
+function item(parent,tag,value,cls=""){let n=document.createElement(tag);n.className=cls;n.textContent=value;parent.append(n);return n}
+async function display(){
+ const serial=++epoch,s=selected,t=translations[$("lang").value],f=frames[s],info=records.files[s],payload=f.slice(44),digest=hex(f.slice(12,44));
+ document.documentElement.lang=$("lang").value;
+ document.title=t.title+" · BNS1";
+ for(const [key,v] of Object.entries(t))if(typeof v==="string"&&$(key))txt(key,v);
+ tabs.forEach((id,i)=>$(id).setAttribute("aria-pressed",String(i===s)));
+ txt("selected",t.names[s]);txt("verdict",t.verdict[s]);txt("explain",t.explain[s]);txt("bitnote",t.bitnote[s]);
+ $("result").classList.toggle("error",s===2);
+ ["ref","show","bits","legend"].forEach(id=>$(id).replaceChildren());
+ reference.forEach(label=>item($("ref"),"div",label,"field"));
+ fields(f).forEach((label,i)=>{let node=item($("show"),"div",label,"field "+(s===1?"same":s===2&&label==="006"?"diff":""));item(node,"span","#"+(s===1?records.map[i]:i+1))});
+ t.legend.forEach((label,i)=>{let n=item($("legend"),"div","","marker");item(n,"i","","c"+(i+1));item(n,"span",label)});
+ const offset=s===1?3:records.position;
+ payload[offset].toString(2).padStart(8,"0").split("").forEach(x=>item($("bits"),"span",x));
+ $("bits").classList.toggle("changed",s===2);
+ txt("h1",digest);txt("h2",info.payload);txt("h3",info.frame);txt("check",t.fallback);
+ try{
+  const [ph,fh]=await Promise.all([payload,f].map(async part=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",part)))));
+  if(serial!==epoch)return;
+  txt("h2",ph);txt("h3",fh);
+  txt("check",ph===digest?t.checked:t.mismatch);
+ }catch{}
+}
+tabs.forEach((id,i)=>$(id).onclick=()=>{selected=i;display()});
+$("lang").onchange=display;
+display().then(()=>document.documentElement.className="");
+</script>
+</body>
+</html>
